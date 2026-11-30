@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Winder.Core/Winder.Core.csproj" />
+  <Project Path="Winder.Simulator/Winder.Simulator.csproj" />
+  <Project Path="Winder.Tests/Winder.Tests.csproj" />
+  <Project Path="Winder.UI/Winder.UI.csproj" />
+</Solution>
