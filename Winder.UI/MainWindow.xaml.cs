@@ -31,7 +31,7 @@ public partial class MainWindow : Window
     private List<string> _currentGCode = new();
 
     // Stan wysyłania G-Code i pauzy
-    private const int MaxInFlightPackets = 64;
+    private const int BatchSize = 15;
     private SemaphoreSlim? _ackWindow;
     private CancellationTokenSource? _streamCts;
     private volatile bool _isStreaming;
@@ -382,7 +382,7 @@ public partial class MainWindow : Window
         var ct = _streamCts.Token;
 
         _ackWindow?.Dispose();
-        _ackWindow = new SemaphoreSlim(MaxInFlightPackets, MaxInFlightPackets);
+        _ackWindow = new SemaphoreSlim(BatchSize, BatchSize);
         _ackedPackets = 0;
 
         _isStreaming = true;
@@ -391,7 +391,7 @@ public partial class MainWindow : Window
         BtnPauseStream.IsEnabled = true;
         UpdatePauseButtonVisual();
 
-        AppendLog($"[TX] Start programu ({linesToSend.Count} linii, okno: {MaxInFlightPackets})...");
+        AppendLog($"[TX] Start programu ({linesToSend.Count} linii, okno: {BatchSize})...");
 
         try
         {
